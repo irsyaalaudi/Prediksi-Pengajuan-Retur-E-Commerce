@@ -4,7 +4,6 @@ import streamlit as st
 
 st.set_page_config(
     page_title="Prediksi Pengajuan Retur E-Commerce",
-    page_icon="📦",
     layout="wide"
 )
 
