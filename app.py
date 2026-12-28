@@ -29,7 +29,6 @@ with st.form("prediction_form"):
 
     input_data = {}
 
-    # Input fitur numerik
     num_features = meta["num_features"]
     for idx, col in enumerate(num_features):
         target_col = [col1, col2, col3][idx % 3]
@@ -47,7 +46,6 @@ with st.form("prediction_form"):
                 step=0.1 if "kg" in col or "km" in col or "hours" in col or "spend" in col or "pct" in col else 1.0
             )
 
-    # Input fitur kategorikal
     cat_features = meta["cat_features"]
     for idx, col in enumerate(cat_features):
         target_col = [col1, col2, col3][(idx + len(num_features)) % 3]
@@ -62,7 +60,6 @@ with st.form("prediction_form"):
 if submitted:
     df_input = pd.DataFrame([input_data])
 
-    # Terapkan clipping IQR warehouse_processing_hours sesuai data latih
     if "warehouse_processing_hours" in df_input.columns:
         df_input["warehouse_processing_hours"] = df_input["warehouse_processing_hours"].clip(
             upper=meta["upper_wph"]
